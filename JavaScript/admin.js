@@ -32,7 +32,26 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 /* ---------------- Dashboard ---------------- */
+function initPasswordForm() {
+  const form = document.getElementById('password_form');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const [currentPassword, newPassword, repeat] = ['current_password', 'new_password', 'confirm_password'].map(
+      (id) => document.getElementById(id).value
+    );
+    if (newPassword !== repeat) return notify('The new passwords do not match', 'error');
+    const button = form.querySelector('button');
+    button.disabled = true;
+    const data = await api('/auth/password', { method: 'POST', body: { currentPassword, newPassword } });
+    button.disabled = false;
+    if (!data.success) return notify(data.message, 'error');
+    form.reset();
+    notify(data.message, 'success');
+  });
+}
+
 async function initDashboard() {
+  initPasswordForm();
   const data = await api('/admin/stats');
   if (!data.success) return notify(data.message, 'error');
   const s = data.stats;

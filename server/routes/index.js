@@ -26,6 +26,7 @@ r.post('/auth/logout', user.logout);
 r.post('/auth/forgot', user.forgotPassword);
 r.post('/auth/verify-otp', user.verifyOtp);
 r.post('/auth/reset', user.resetPassword);
+r.post('/auth/password', authUser, user.changePassword);
 
 // Cart
 r.get('/cart', authUser, user.getCart);

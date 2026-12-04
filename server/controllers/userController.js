@@ -56,6 +56,29 @@ export async function logout(req, res) {
   res.json({ success: true, message: 'Logged out' });
 }
 
+// POST /api/auth/password  { currentPassword, newPassword }  (signed in)
+export async function changePassword(req, res) {
+  const { currentPassword, newPassword } = req.body || {};
+  const problem = passwordProblem(newPassword);
+  if (problem) return res.status(400).json({ success: false, message: problem });
+
+  const user = await User.findById(req.userId);
+  if (!user || typeof currentPassword !== 'string' || !(await bcrypt.compare(currentPassword, user.password))) {
+    return res.status(400).json({ success: false, message: 'Your current password is not correct' });
+  }
+  if (currentPassword === newPassword) {
+    return res.status(400).json({ success: false, message: 'Choose a password you have not been using' });
+  }
+
+  user.password = await bcrypt.hash(newPassword, 10);
+  // Any reset code issued earlier must stop working too.
+  user.resetCodeHash = null;
+  user.resetExpires = null;
+  user.resetAttempts = 0;
+  await user.save();
+  res.json({ success: true, message: 'Password changed' });
+}
+
 /* ---------------- Password reset (the OTP screens) ---------------- */
 
 // POST /api/auth/forgot  { email }

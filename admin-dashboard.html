@@ -36,6 +36,22 @@
             </div>
             <h2 class="section_sub">Running low</h2>
             <ul id="low_stock"><li>Loading…</li></ul>
+            <h2 class="section_sub">Change your password</h2>
+            <form id="password_form" style="max-width: 360px">
+                <div class="ui_field">
+                    <label for="current_password">Current password</label>
+                    <input type="password" id="current_password" autocomplete="current-password" required>
+                </div>
+                <div class="ui_field">
+                    <label for="new_password">New password (8+ characters, with a letter and a number)</label>
+                    <input type="password" id="new_password" autocomplete="new-password" minlength="8" required>
+                </div>
+                <div class="ui_field">
+                    <label for="confirm_password">Repeat new password</label>
+                    <input type="password" id="confirm_password" autocomplete="new-password" minlength="8" required>
+                </div>
+                <button type="submit" class="btn_primary">Change password</button>
+            </form>
         </main>
     </div>
     <script src="JavaScript/api.js"></script>
