@@ -44,7 +44,7 @@ Import the repo at <https://vercel.com/new>. There's no build step — `vercel.j
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | The staff login created by the seed script |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | From Cloudinary |
 | `SITE_URL` | Your Vercel URL, used by `sitemap.xml` |
-| `DEMO_SHOW_OTP` | `true` while there's no email provider — see the note below |
+| `DEMO_SHOW_OTP` | `false` on any live site — see the note below |
 
 ### 4. Load the catalogue
 On your computer, once:
@@ -76,12 +76,21 @@ pages at it or run them behind one proxy — on Vercel they share an origin.
 
 ## Password reset
 
-There's no email provider connected, so the reset code can't actually be
-emailed. While `DEMO_SHOW_OTP` is `true` the API returns the code in its
-response and the OTP page displays it, which keeps the flow usable for a demo.
-**Set `DEMO_SHOW_OTP=false` before any real use**, and send the code by email
-instead — Brevo and Resend both have free tiers. Codes are hashed, expire after
-10 minutes and lock out after 5 wrong attempts.
+There's no email provider connected yet, so reset codes aren't delivered and
+password reset doesn't work on a live site until one is added (Brevo and Resend
+both have free tiers).
+
+For a local demo you can set `DEMO_SHOW_OTP=true`. The API then returns the code
+for **customer** accounts, which means anyone who knows an email can reset that
+account, so never enable it on a live site. Staff accounts never get a code this
+way. Codes are hashed, expire after 10 minutes and lock out after 5 wrong attempts.
+
+## Tests
+
+```bash
+npm install
+npm test
+```
 
 ## Project structure
 

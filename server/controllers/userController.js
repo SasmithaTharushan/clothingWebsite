@@ -74,9 +74,10 @@ export async function forgotPassword(req, res) {
   user.resetAttempts = 0;
   await user.save();
 
-  // No email provider is configured, so in demo mode the code is returned to
-  // the caller. Set DEMO_SHOW_OTP=false once real email sending is wired up.
-  if (process.env.DEMO_SHOW_OTP !== 'false') reply.demoCode = code;
+  // No email provider is configured yet. For local demos only, DEMO_SHOW_OTP=true
+  // returns the code to the caller, which lets anyone who knows an email reset that
+  // account. It is off unless set explicitly, and never applies to staff accounts.
+  if (process.env.DEMO_SHOW_OTP === 'true' && user.role === 'customer') reply.demoCode = code;
   res.json(reply);
 }
 

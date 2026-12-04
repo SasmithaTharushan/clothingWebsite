@@ -6,7 +6,8 @@
   "engines": { "node": ">=20.6" },
   "scripts": {
     "server": "node --env-file=.env --watch server/dev.js",
-    "seed": "node --env-file=.env server/seed/seed.js"
+    "seed": "node --env-file=.env server/seed/seed.js",
+    "test": "node --test"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
