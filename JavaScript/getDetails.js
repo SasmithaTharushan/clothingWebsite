@@ -41,6 +41,13 @@ function render(product) {
   drawThumbs(product);
   drawSizes(product);
 
+  const save = document.getElementById('btn_save');
+  if (save) {
+    const id = product.id || product._id;
+    paintSaveButton(save, savedIds().includes(id));
+    save.addEventListener('click', () => paintSaveButton(save, toggleSaved(id)));
+  }
+
   const add = document.getElementById('btn_add');
   add?.addEventListener('click', (e) => {
     e.preventDefault();

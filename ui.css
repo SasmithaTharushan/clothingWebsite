@@ -249,3 +249,15 @@ a.product-name:hover { text-decoration: underline; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- Shop filters, saved items, size guide, form errors ---------- */
+.shop_filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; padding: 0.75rem 1rem; font: 500 0.85rem 'Poppins', sans-serif; }
+.shop_filters select, .shop_filters input[type=number] { min-height: 40px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius); padding: 0 0.6rem; }
+.shop_filters input[type=number] { width: 6rem; }
+.save_btn { min-height: 44px; padding: 0 1.2rem; border: 1px solid var(--ui-ink); background: #fff; color: var(--ui-ink); border-radius: var(--ui-radius); cursor: pointer; }
+.size_guide { margin-top: 0.75rem; font-size: 0.85rem; }
+.size_guide summary { cursor: pointer; text-decoration: underline; }
+.size_guide table { border-collapse: collapse; margin-top: 0.5rem; }
+.size_guide th, .size_guide td { border: 1px solid var(--ui-line); padding: 0.35rem 0.75rem; text-align: left; }
+.size_guide caption { text-align: left; color: var(--ui-muted); padding-bottom: 0.35rem; }
+.form_error:not(:empty) { margin-top: 0.75rem; color: var(--ui-danger); font-weight: 600; text-align: center; }

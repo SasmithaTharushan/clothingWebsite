@@ -8,7 +8,8 @@ This started as a WAMP project with a PHP/MySQL backend. The PHP has been replac
 
 **Shoppers**
 - Browse 42 products across five categories, with search and sorting
-- Product pages with image thumbnails, size picker and live stock
+- Product pages with image thumbnails, size picker, size guide and live stock
+- Save items (kept in the browser) and filter the shop by size, price or saved items
 - A bag that follows you — kept in the browser as a guest, synced to your account once you log in
 - Checkout with a delivery address, cash on delivery
 - Order history, and a return request on delivered orders

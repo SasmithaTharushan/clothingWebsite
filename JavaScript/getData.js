@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
   allProducts = data.products;
+  fillSizeFilter();
 
   // Allow /products.html?category=Woman and ?q=dress
   const params = new URLSearchParams(location.search);
@@ -29,12 +30,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   applyFilters();
 });
 
+function fillSizeFilter() {
+  const select = document.getElementById('size_filter');
+  if (!select) return;
+  const sizes = [...new Set(allProducts.flatMap((p) => (p.sizes || []).map((s) => s.size)))];
+  select.insertAdjacentHTML('beforeend', sizes.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join(''));
+}
+
 const skeletons = (n) => Array.from({ length: n }, () => '<div class="product-card skeleton"></div>').join('');
 
 function applyFilters() {
   const q = (document.getElementById('shop_search')?.value || '').trim().toLowerCase();
   productsContainer = allProducts.filter((p) => {
     if (activeCategory && p.category !== activeCategory) return false;
+    if (document.getElementById('saved_only')?.checked && !savedIds().includes(p.id || p._id)) return false;
+    const size = document.getElementById('size_filter')?.value;
+    if (size && !p.sizes?.some((s) => s.size === size && s.stock > 0)) return false;
+    const min = parseFloat(document.getElementById('price_min')?.value);
+    const max = parseFloat(document.getElementById('price_max')?.value);
+    if (p.price < min || p.price > max) return false;
     if (q && !`${p.name} ${p.category}`.toLowerCase().includes(q)) return false;
     return true;
   });
@@ -62,7 +76,18 @@ function displayProducts() {
   if (!grid) return;
 
   if (!productsContainer.length) {
-    grid.innerHTML = `<p class="load_error">No products match that search.</p>`;
+    grid.innerHTML = `<p class="load_error">No products match these filters.<br><button type="button" class="btn_primary" id="reset_filters">Clear filters</button></p>`;
+    document.getElementById('reset_filters')?.addEventListener('click', () => {
+      ['shop_search', 'size_filter', 'price_min', 'price_max'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const saved = document.getElementById('saved_only');
+      if (saved) saved.checked = false;
+      activeCategory = null;
+      if (linkName[0]) setActiveLink(linkName[0]);
+      applyFilters();
+    });
     return;
   }
 
@@ -108,6 +133,8 @@ Array.from(linkName).forEach((el) => el.addEventListener('click', getCategory));
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('sort')?.addEventListener('change', applyFilters);
+  ['size_filter', 'saved_only'].forEach((id) => document.getElementById(id)?.addEventListener('change', applyFilters));
+  ['price_min', 'price_max'].forEach((id) => document.getElementById(id)?.addEventListener('input', applyFilters));
   const search = document.getElementById('shop_search');
   if (!search) return;
   let t;

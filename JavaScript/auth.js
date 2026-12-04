@@ -7,6 +7,8 @@ const authForm = {
     if (!formEl) return;
     formEl.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const old = formEl.querySelector('.form_error');
+      if (old) old.textContent = '';
       const btn = formEl.querySelector('button[type=submit], button:not([type])');
       const label = btn?.textContent;
       if (btn) {
@@ -27,9 +29,19 @@ const authForm = {
 
 const val = (id) => document.getElementById(id)?.value.trim() ?? '';
 
-/* Shows a message under the form rather than replacing the page. */
+/* Shows a message under the form, where it stays until the next edit or attempt. */
 function formError(message) {
-  notify(message, 'error');
+  const form = document.querySelector('form');
+  if (!form) return notify(message, 'error');
+  let box = form.querySelector('.form_error');
+  if (!box) {
+    box = document.createElement('p');
+    box.className = 'form_error';
+    box.setAttribute('role', 'alert');
+    form.appendChild(box);
+    form.addEventListener('input', () => (box.textContent = ''));
+  }
+  box.textContent = message;
 }
 
 /* ---------------- Login ---------------- */

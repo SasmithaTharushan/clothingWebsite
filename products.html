@@ -90,6 +90,12 @@
                     <span id="productCount"></span>
                 </div>
         </div>
+        <div class="shop_filters">
+            <label>Size <select id="size_filter"><option value="">Any</option></select></label>
+            <label>Price from <input type="number" id="price_min" min="0" inputmode="decimal"></label>
+            <label>to <input type="number" id="price_max" min="0" inputmode="decimal"></label>
+            <label><input type="checkbox" id="saved_only"> Saved items only</label>
+        </div>
         <div class="container">
             <div class="aside">
                 <h2>Categories</h2>
@@ -169,6 +175,7 @@
     <script src="JavaScript/api.js"></script>
     <script src="JavaScript/main.js"></script>
     <script src="JavaScript/cart.js"></script>
+    <script src="JavaScript/wishlist.js"></script>
     <script src="JavaScript/getData.js"></script>
 </body>
 </html>
