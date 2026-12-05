@@ -27,6 +27,10 @@ This started as a WAMP project with a PHP/MySQL backend. The PHP has been replac
 - `sitemap.xml` generated from the live catalogue, plus `robots.txt`
 - A custom 404 page
 
+## Order emails
+
+Set `SMTP_USER` and `SMTP_PASS` (for Gmail, an app password) to email customers when an order is placed or its status changes. Only the sending address is emailed unless `MAIL_ALLOW` lists others, or `*` for anyone.
+
 ## Deploy to Vercel
 
 ### 1. A free MongoDB database

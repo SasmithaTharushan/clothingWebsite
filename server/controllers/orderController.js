@@ -4,6 +4,17 @@ import Order, { ORDER_STATUSES } from '../models/Order.js';
 import Refund, { REFUND_STATUSES } from '../models/Refund.js';
 import Product from '../models/Product.js';
 import User from '../models/User.js';
+import { sendOrderEmail } from '../utils/mail.js';
+
+// Always the account's own address, never one typed into the delivery form.
+async function emailCustomer(order) {
+  try {
+    const user = await User.findById(order.userId, { email: 1 }).lean();
+    if (user) await sendOrderEmail(order, user.email);
+  } catch {
+    console.error('Order email skipped: could not look up the customer');
+  }
+}
 
 const SHIPPING = 70;
 const round2 = (n) => Math.round(n * 100) / 100;
@@ -82,6 +93,8 @@ export async function place(req, res) {
     )
   );
   await User.findByIdAndUpdate(req.userId, { cart: [] });
+  // Awaited because serverless hosts stop work once the response is sent.
+  if (process.env.SMTP_USER) await emailCustomer(order);
 
   res.status(201).json({ success: true, order });
 }
@@ -114,7 +127,10 @@ export async function setStatus(req, res) {
   if (!mongoose.isValidObjectId(req.params.id) || !ORDER_STATUSES.includes(status)) {
     return res.status(400).json({ success: false, message: 'Invalid order or status' });
   }
-  await Order.findByIdAndUpdate(req.params.id, { status });
+  const before = await Order.findByIdAndUpdate(req.params.id, { status });
+  if (process.env.SMTP_USER && before && before.status !== status) {
+    await emailCustomer({ ...before.toObject(), status });
+  }
   res.json({ success: true, message: 'Order updated' });
 }
 
